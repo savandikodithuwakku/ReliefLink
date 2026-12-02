@@ -1,6 +1,11 @@
 out/
 target/
 logs/
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+backend/target/
 *.class
 .idea/
 *.iml
