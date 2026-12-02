@@ -1,6 +1,15 @@
 out/
 target/
 logs/
+node_modules/
+dist/
+playwright-report/
+test-results/
+ms-playwright/
+.playwright/
+.cache/ms-playwright/
+*.log
+*.tmp
 frontend/node_modules/
 frontend/dist/
 frontend/playwright-report/

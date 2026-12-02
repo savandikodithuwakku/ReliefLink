@@ -86,9 +86,10 @@ The tests also exercise unauthorized actions, invalid credential/login behavior,
 - Member 4: inventory, `ExecutorService`, synchronization and `ReentrantLock`.
 - Member 5: Java NIO and real-time event distribution.
 - [`CONTRIBUTIONS.md`](../CONTRIBUTIONS.md) matches this division; no additional edit was required for this verification.
-- Active backend/frontend source search found no JavaFX, Swing, AWT or FXML references. The existing tracked desktop-era root sources are removed in the current web conversion; web backend/frontend sources remain separated into `backend/` and `frontend/`.
+- The active backend/frontend source sets are under `backend/` and `frontend/`; no legacy desktop entrypoint is referenced by the active app. The tracked shared Swing entrypoints `src/main/java/com/relieflink/AllInOneApp.java` and `Launcher.java` had no external references and were removed in this cleanup. No root `src/main/java` files remain; there is no root Maven POM or old test launcher.
+- The obsolete tracked `src/test/java/com/relieflink/EndToEndTest.java` targeted the removed `ReliefServer` stack, imported source packages that no longer exist, and referenced missing `test.bat`/`test.sh` launchers. It was deleted after confirming that the current backend integration tests and Playwright E2E cover the active web implementation; it was not part of the active test commands.
 - Demo account passwords and the demo keystore password are hardcoded coursework fixtures, documented as non-production. No production secret should be inferred from them. The repository also uses a self-signed local certificate and in-memory sessions/state.
-- `git diff --check` passed. No commit, push, merge or pull request was created.
+- The existing web migration is committed on `main` at `a6e6406` (PR #1). This cleanup remains uncommitted; no additional commit, push or pull request was created.
 
 ## Limitations and readiness
 
@@ -97,4 +98,4 @@ The tests also exercise unauthorized actions, invalid credential/login behavior,
 - The Tomcat keystore-path log discrepancy described above remains a logging/configuration question, despite the successful handshake and exact certificate fingerprint match.
 - Playwright used a cached Chromium executable rather than the Playwright-managed browser download; all requested browser journeys ran successfully.
 
-**PR status:** Test verification is complete and the changes are awaiting user review/approval. No PR was created.
+**PR status:** The prior web migration is on `main`; the cleanup changes are uncommitted and no new PR was created.
